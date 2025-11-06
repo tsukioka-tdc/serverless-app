@@ -1,0 +1,24 @@
+name: review deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'An image hash to deploy.'
+        required: false
+        default: null
+        type: string
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/0_deploy.yml
+    permissions:
+      id-token: write
+      contents: read
+      actions: read
+    with:
+      env: dev
+      image_tag: ${{ inputs.image_tag == null && github.sha || inputs.image_tag }}
+      assume_role: ${{ vars.DEV_ASSUME_ROLE_ARN }}
+      aws_region: ${{ vars.DEV_AWS_REGION }}
+      repository: ${{ vars.ECR_EXPRESS_REPOSITORY }}

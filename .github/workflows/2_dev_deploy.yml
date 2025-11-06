@@ -1,0 +1,20 @@
+name: dev deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/0_deploy.yml
+    permissions:
+      id-token: write
+      contents: read
+      actions: read
+    with:
+      env: dev
+      image_tag: ${{ github.sha }}
+      assume_role: ${{ vars.DEV_ASSUME_ROLE_ARN }}
+      aws_region: ${{ vars.DEV_AWS_REGION }}
+      repository: ${{ vars.ECR_EXPRESS_REPOSITORY }}

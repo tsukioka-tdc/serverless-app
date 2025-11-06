@@ -1,0 +1,30 @@
+{
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.biome": "explicit"
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+  },
+  "markdownlint.config": {
+    "default": true,
+    "MD029": false,
+    "MD041": false,
+    "MD051": {
+      "ignore_case": true,
+    }
+  },
+  "eslint.useFlatConfig": true,
+  "makefile.configureOnOpen": false,
+  "path-intellisense.mappings": {
+    "@/": "${workspaceFolder}/src/"
+  }
+}

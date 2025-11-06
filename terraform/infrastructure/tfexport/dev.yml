@@ -1,0 +1,14 @@
+"aws":
+  "account": "394895440631"
+  "acm":
+    "arn": "arn:aws:acm:ap-northeast-1:394895440631:certificate/f63ecee1-a305-4610-9192-cd5b0002c72e"
+    "domain": "basic-web-api.faas-handson.cnt-tdc.com"
+  "ecr":
+    "lambda":
+      "arn": "arn:aws:ecr:ap-northeast-1:394895440631:repository/faas-basic-web-api-test-lambda-repository-dev"
+      "repository_url": "394895440631.dkr.ecr.ap-northeast-1.amazonaws.com/faas-basic-web-api-test-lambda-repository-dev"
+  "iam":
+    "role":
+      "github_oidc":
+        "arn": "arn:aws:iam::394895440631:role/faas-basic-web-api-test-faas-basic-web-api-handson-github-oidc"
+  "region": "ap-northeast-1"

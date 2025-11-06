@@ -1,0 +1,46 @@
+version: "3"
+
+services:
+  workspace:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    working_dir: /workspace
+    command: /bin/sh -c "while sleep 1000; do :; done"
+    volumes:
+      # local binding
+      - type: bind
+        source: ../
+        target: /workspace
+        consistency: cached
+        bind:
+          create_host_path: true
+      # # share aws credentials
+      # - type: bind
+      #   source: ${HOME}${USERPROFILE}/.aws
+      #   target: /home/node/.aws
+      #   bind:
+      #     create_host_path: true
+      # npm cache
+      - type: volume
+        source: npm-cache
+        target: /home/node/.npm
+      - type: volume
+        source: code-dist
+        target: /workspace/dist
+      - type: volume
+        source: node_modules
+        target: /workspace/node_modules
+      - type: volume
+        source: command_history
+        target: /command_history
+    environment:
+      - AWS_SDK_LOAD_CONFIG=1
+      - TZ=Asia/Tokyo
+
+volumes:
+  npm-cache:
+  code-dist:
+  node_modules:
+  command_history:
+

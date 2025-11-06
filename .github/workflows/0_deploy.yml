@@ -1,0 +1,68 @@
+name: deploy
+
+on:
+  workflow_call:
+    inputs:
+      env:
+        description: 'A deployment target environment name.'
+        required: true
+        type: string
+      image_tag:
+        description: 'An image tag to deploy.'
+        required: true
+        type: string
+      assume_role:
+        description: 'An assume_role arn to deploy resources on aws.'
+        required: true
+        type: string
+      aws_region:
+        description: 'An aws region name to deploy resouces.'
+        required: true
+        type: string
+      repository:
+        description: 'A ECR repository name to push image.'
+        required: true
+        type: string
+
+jobs:
+  build_and_push:
+    uses: ./.github/workflows/0_build_and_push.yml
+    permissions:
+      id-token: write
+      contents: read
+    with:
+      repository: ${{ inputs.repository }}
+      assume_role: ${{ inputs.assume_role }}
+      aws_region: ${{ inputs.aws_region }}
+      commit_sha: ${{ inputs.image_tag }}
+
+  terraform_apply:
+    needs: build_and_push
+    permissions:
+      id-token: write
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Configure Credentials
+        if: ${{ !env.ACT }} # Skip if running in local environment
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ inputs.aws_region }}
+          role-to-assume: ${{ inputs.assume_role }}
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.5
+
+      - name: Terraform Init
+        working-directory: ./terraform/service
+        run: terraform init
+
+      - name: Deploy to dev environment
+        working-directory: ./terraform/service
+        run: terraform apply -var-file=tfvars/${{ inputs.env }}.tfvars -var="image_tag=${{ inputs.image_tag }}" -auto-approve

@@ -1,0 +1,72 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
+// https://github.com/microsoft/vscode-dev-containers/tree/v0.245.2/containers/typescript-node
+{
+  "name": "Hono TypeScript Node",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Common
+        "christian-kohler.path-intellisense",
+        "EditorConfig.EditorConfig",
+        "medo64.render-crlf",
+        "streetsidesoftware.code-spell-checker",
+        "VisualStudioExptTeam.vscodeintellicode",
+        // Utility
+        "mutantdino.resourcemonitor",
+        "tombonnike.vscode-status-bar-format-toggle",
+        // Git
+        "eamodio.gitlens",
+        // Documentation
+        /// Markdown
+        "DavidAnson.vscode-markdownlint",
+        "shd101wyy.markdown-preview-enhanced",
+        /// draw.io(diagrams.net)
+        "hediet.vscode-drawio",
+        // Yaml
+        "redhat.vscode-yaml",
+        // TypeScript/JavaScript
+        "christian-kohler.npm-intellisense",
+        "xabikos.JavaScriptSnippets",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        // Terraform
+        "HashiCorp.terraform",
+        // Docker
+        "ms-azuretools.vscode-docker",
+        // Makefile
+        "ms-vscode.makefile-tools"
+      ]
+    }
+  },
+  "forwardPorts": [
+    8000,
+    5432
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "PGAdmin",
+      "onAutoForward": "notify"
+    },
+    "5432": {
+      "label": "postgres",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": [
+    "./.devcontainer/postCreateCommand.sh"
+  ],
+  // devcontainer内でgitが使えなくなる問題への対策
+  "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+  "remoteUser": "node",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "os-provided"
+    }
+  }
+}

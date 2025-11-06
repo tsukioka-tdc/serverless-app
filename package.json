@@ -1,0 +1,50 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "npm run clean && npm run build-lambda",
+    "build-lambda": "esbuild --bundle --outfile=./dist/handler/lambda.js --sourcemap --platform=node --target=node22 --format=esm ./src/handler/lambda.ts",
+    "build-node": "esbuild --bundle --outfile=./dist/handler/node.js --sourcemap --platform=node --target=node22 --format=esm ./src/handler/node.ts",
+    "check-all": "concurrently \"npm run lint-ts\" \"npm run tsc\" \"npm run test\"",
+    "clean": "rimraf ./dist",
+    "dev": "tsx watch ./src/handler/node.ts",
+    "generateOpenAPI": "concurrently --killOthers \"npm run dev\" \"sleep 3 && curl -o ./openapi.json http://localhost:8787/spec && prettier --write ./openapi.json\"",
+    "generateRoute": "tsx ./tools/generateRoute.ts",
+    "lint-ts": "concurrently \"eslint . \" \"prettier --check ./**/*.{ts,js,mjs,cjs}\"",
+    "ncu": "npm-check-updates",
+    "test": "vitest run --passWithNoTests",
+    "test-watch": "vitest watch --ui --passWithNoTests",
+    "tsc": "tsc --noEmit --incremental --project tsconfig.json"
+  },
+  "dependencies": {
+    "@hono/swagger-ui": "^0.5.1",
+    "@hono/zod-openapi": "^0.19.6",
+    "hono": "^4.7.10",
+    "tslog": "^4.9.3"
+  },
+  "devDependencies": {
+    "@dotenvx/dotenvx": "^1.44.1",
+    "@eslint/compat": "^1.2.9",
+    "@eslint/js": "^9.27.0",
+    "@hono/node-server": "^1.14.2",
+    "@tsconfig/node22": "^22.0.2",
+    "@tsconfig/strictest": "^2.0.5",
+    "@types/node": "^22.15.21",
+    "@vitest/coverage-v8": "^3.1.4",
+    "@vitest/ui": "^3.1.4",
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.4",
+    "eslint": "^9.27.0",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-import": "^2.31.0",
+    "globals": "^16.1.0",
+    "npm-check-updates": "^18.0.1",
+    "prettier": "^3.5.3",
+    "rimraf": "^6.0.1",
+    "serve": "^14.2.4",
+    "ts-morph": "^26.0.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.1",
+    "vitest": "^3.1.4"
+  }
+}

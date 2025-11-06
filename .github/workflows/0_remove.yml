@@ -1,0 +1,51 @@
+name: remove
+
+on:
+  workflow_call:
+    inputs:
+      env:
+        description: 'A deployment target environment name.'
+        required: true
+        type: string
+      image_tag:
+        description: 'An image tag to deploy.'
+        required: true
+        type: string
+      assume_role:
+        description: 'An assume_role arn to deploy resources on aws.'
+        required: true
+        type: string
+      aws_region:
+        description: 'An aws region name to deploy resouces.'
+        required: true
+        type: string
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Configure Credentials
+        if: ${{ !env.ACT }} # Skip if running in local environment
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ inputs.aws_region }}
+          role-to-assume: ${{ inputs.assume_role }}
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.5
+
+      - name: Terraform Init
+        working-directory: ./terraform/service
+        run: terraform init
+
+      - name: Remove
+        working-directory: ./terraform/service
+        run: terraform destroy -var-file=tfvars/${{ inputs.env }}.tfvars -var="image_tag=${{ inputs.image_tag }}" -auto-approve

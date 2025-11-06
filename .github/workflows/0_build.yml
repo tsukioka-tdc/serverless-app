@@ -1,0 +1,47 @@
+name: build
+
+on:
+  workflow_call:
+    inputs:
+      context:
+        description: 'Build`s context is the set of files located in the specified PATH or URL.'
+        required: false
+        default: '.'
+        type: string
+      file:
+        description: 'A Dockerfile name to build image.'
+        required: false
+        default: 'dockerfiles/lambda.Dockerfile'
+        type: string
+      push:
+        description: 'A flag to push image.'
+        required: false
+        default: true
+        type: boolean
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          push: false
+          tags: "build/test:latest"
+          context: ${{ inputs.context }}
+          file: ${{ inputs.context }}/${{ inputs.file }}
+          provenance: false

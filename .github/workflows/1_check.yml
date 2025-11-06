@@ -1,0 +1,58 @@
+name: check
+
+on:
+  pull_request:
+    branches:
+      - main # デフォルトブランチへのPRについてトリガー
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci --cache .npm --prefer-offline
+
+      - name: Run lint
+        run: npm run lint-ts
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm ci --cache .npm --prefer-offline
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Upload coverage report
+        if: ${{ !env.ACT }} # Skip if running in local environment
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+  
+  build:
+    uses: ./.github/workflows/0_build.yml
+    needs: [lint, test]
+    permissions:
+      contents: read

@@ -1,0 +1,94 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "version": "1.0.0",
+    "title": "FaaS Seed V2",
+    "contact": {},
+    "description": "FaaS Seed V2 Sample API"
+  },
+  "servers": [
+    { "url": "http://localhost:8787", "description": "Current environment" }
+  ],
+  "tags": [{ "name": "all" }],
+  "components": {
+    "schemas": {
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean", "enum": [false] },
+          "errors": {}
+        },
+        "required": ["ok"]
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "healthCheck",
+        "description": "health check",
+        "tags": ["all"],
+        "responses": {
+          "200": { "description": "OK" },
+          "500": { "description": "initError" }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "operationId": "indexGet",
+        "description": "description",
+        "tags": ["all"],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "examples": ["Tester"]
+            },
+            "required": true,
+            "name": "name",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "examples": [22]
+            },
+            "required": true,
+            "name": "age",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["message"],
+                  "examples": [{ "message": "Hello Tester!" }]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ValidationError" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {}
+}

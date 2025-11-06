@@ -1,0 +1,52 @@
+# Terraform directories
+## Local .terraform directories
+**/.terraform/*
+
+## .tfstate files
+*.tfstate
+*.tfstate.*
+
+## Crash log files
+crash.log
+crash.*.log
+
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+## Ignore CLI configuration files
+.terraformrc
+terraform.rc
+
+## `terraform init` lock file
+.terraform.lock.hcl
+
+## terraform variable file
+terraform.tfvars
+# deps
+node_modules/
+
+# env
+.env
+
+# tests
+coverage
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Typescript cache
+*.tsbuildinfo
+
+# intermediate file
+dist
+
+# misc
+.DS_Store
