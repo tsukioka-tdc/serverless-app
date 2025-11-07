@@ -5,7 +5,7 @@ locals {
   # - 小文字、数字、ハイフンのみ許可
   # - ハイフンで開始・終了しない
   # - 連続するハイフンは禁止
-  project = "faas-basic-web-api-test"
+  project = "faas-g25k77"
 }
 
 resource "terraform_data" "project_name_validation" {

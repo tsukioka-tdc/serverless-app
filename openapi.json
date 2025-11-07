@@ -19,6 +19,29 @@
           "errors": {}
         },
         "required": ["ok"]
+      },
+      "uppercasePostRequestParams": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string",
+            "minLength": 1,
+            "examples": ["hello world"]
+          }
+        },
+        "required": ["input"]
+      },
+      "longProcessPostRequestParams": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid",
+            "examples": ["00000000-0000-0000-0000-000000000000"]
+          }
+        },
+        "required": ["id"]
       }
     },
     "parameters": {}
@@ -38,6 +61,80 @@
     "/": {
       "get": {
         "operationId": "indexGet",
+        "description": "description",
+        "tags": ["all"],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apiDomain": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["apiDomain"],
+                  "examples": [{ "apiDomain": "localhost:3000" }]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uppercase": {
+      "post": {
+        "operationId": "uppercasePost",
+        "description": "UpperCaseに変換します",
+        "tags": ["all"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/uppercasePostRequestParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["output"],
+                  "examples": [{ "output": "HELLO WORLD" }]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/valid": {
+      "get": {
+        "operationId": "validGet",
         "description": "description",
         "tags": ["all"],
         "parameters": [
@@ -74,6 +171,52 @@
                   },
                   "required": ["message"],
                   "examples": [{ "message": "Hello Tester!" }]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/long-process": {
+      "post": {
+        "operationId": "longProcessPost",
+        "description": "To learn the issue of serverless architecture, this endpoint is used to simulate a long-running process.",
+        "tags": ["all"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/longProcessPostRequestParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": { "type": "string", "minLength": 1 }
+                  },
+                  "required": ["result"],
+                  "examples": [
+                    {
+                      "result": "Process ID '00000000-0000-0000-0000-000000000000' was completed!"
+                    }
+                  ]
                 }
               }
             }

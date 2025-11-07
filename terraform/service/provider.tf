@@ -6,9 +6,9 @@ terraform {
       version = "5.80.0"
     }
   }
-  # backend "s3" {
-  #   bucket = "faas-basic-web-api-test-tf-state"
-  #   key    = "dev/service.tfstate"
-  #   region = "ap-northeast-1"
-  # }
+  backend "s3" {
+    bucket = "faas-g25k77-remote-state"
+    key    = "dev/service.tfstate"
+    region = "ap-northeast-1"
+  }
 }

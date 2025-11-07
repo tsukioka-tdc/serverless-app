@@ -13,5 +13,5 @@ jobs:
     with:
       env: dev
       image_tag: ${{ github.sha }}
-      assume_role: ${{ vars.DEV_ASSUME_ROLE_ARN }}
-      aws_region: ${{ vars.DEV_AWS_REGION }}
+      assume_role: arn:aws:iam::059475411388:role/faas-g25k77-github-oidc
+      aws_region: ap-northeast-1

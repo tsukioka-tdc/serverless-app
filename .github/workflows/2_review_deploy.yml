@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: 'An image hash to deploy.'
+        description: "An image hash to deploy."
         required: false
         default: null
         type: string
@@ -19,6 +19,6 @@ jobs:
     with:
       env: dev
       image_tag: ${{ inputs.image_tag == null && github.sha || inputs.image_tag }}
-      assume_role: ${{ vars.DEV_ASSUME_ROLE_ARN }}
-      aws_region: ${{ vars.DEV_AWS_REGION }}
-      repository: ${{ vars.ECR_EXPRESS_REPOSITORY }}
+      assume_role: arn:aws:iam::059475411388:role/faas-g25k77-github-oidc
+      aws_region: ap-northeast-1
+      repository: faas-g25k77-lambda-repository-dev
